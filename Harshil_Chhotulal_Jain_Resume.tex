@@ -1,223 +1,256 @@
+%! suppress = MissingLabel
+%! suppress = TooLargeSection
+
 \documentclass[a4paper, 11 pt]{article}
 
-% Package Import
 % Page Setup
-\usepackage[a4paper, top = 0.3 in, right = 0.075 in, bottom = 0.25 in, left = 0.075 in]{geometry} % Setting Page size and margin lengths.
-% TeX Importer
+\usepackage[a4paper, top = 0.27 in, right = 0.15 in, bottom = 0.27 in, left = 0.15 in]{geometry}
+
+% Packages
+\usepackage{etoolbox}
 \usepackage{import}
-% Title modification
 \usepackage{titlesec}
-% Others
-\usepackage{bm} % For bold math symbols
-\usepackage{lipsum} % Package for Lorem Ipsum.
-\usepackage{graphicx} % For images.
 
-% Document Settings
-% General
-\graphicspath{ {./files/} } % Setting path to graphics folder
-
+% Shared Dependencies (fontspec, xeCJK, enumitem, hyperref, setspace, fancyhdr, etc.)
 \import{./latex-dependencies/}{text.tex}
 
+% Document Settings
 \removeParIndents
 \noHeaderFooterFancyPage
+\setstretch{0.88}
 
-% Document Settings
-% Formatting Section Style
-\titleformat{\section}{\vspace{-10 pt}\scshape\raggedright\large}{}{0 em}{}[\color{black}\titlerule\vspace{-9 pt}]
-
-% Macros
-\newcommand{\resumeSubHeadingList}[1]{
-    \begin{enumerate}[start = 1, label = {}, leftmargin = 0.075 in, itemsep = -5 pt]
-    #1
-    \end{enumerate}
+\hypersetup{
+    pdftitle = {Harshil Chhotulal Jain - Resume},
+    pdfauthor = {Harshil Chhotulal Jain},
+    pdfsubject = {Software Engineer Resume},
+    pdfkeywords = {Software Engineer, Backend, Distributed Systems, Rust, Go, Golang, Java, Python, C++, TypeScript, AWS}
 }
-\newcommand{\resumeSubHeading}[4]{
-    \item{
-        \begin{tabular*}{0.995\textwidth}[t]{l@{\extracolsep{\fill}}r}
-        \textbf{#1}        & #2 \\
-        \vspace{-16 pt} \\
-        \textit{\small #3} & \textit{\small #4} \\
-        \end{tabular*}
-        \vspace{-7 pt}
+
+% Section Heading Style
+\titleformat{\section}{\bfseries\raggedright\Large}{}{0 em}{\MakeUppercase}[\color{black}\titlerule]
+\titlespacing*{\section}{0 pt}{8 pt}{4 pt}
+
+% ============================================================================
+% Shared Layout Primitives
+% ============================================================================
+\newcommand{\entryHeaderLine}[2]{
+    \par\nointerlineskip
+    {\setlength{\parskip}{0 pt}\noindent\hbox to \textwidth{{#1}\hfill{#2}}\par}
+    \nointerlineskip\nopagebreak
+}
+\newcommand{\bulletItem}[1]{\item #1}
+\newcommand{\bulletedList}[1]{
+    \notblank{#1}{
+        \begingroup
+        \small % Keep bullet text size active across \par so wrapped lines use \small's baselineskip
+        \setstretch{0.33} % Line spacing between wrapped lines inside a single bullet
+        \begin{itemize}[
+            leftmargin = *, % Compute text indent from labelwidth + labelsep so wrapped lines align with line 1
+            align = left, % Align bullet symbol flush to the left edge of its label box
+            labelsep = 2 pt, % Horizontal gap between the bullet symbol and the text
+            topsep = 0 pt, % Vertical gap above the first bullet and below the last bullet
+            partopsep = 0 pt, % Extra vertical gap added to topsep when list starts on a new paragraph
+            parsep = 0 pt, % Vertical gap between paragraphs within the same bullet (also added to itemsep)
+            itemsep = 1.5 pt % Extra vertical gap between consecutive bullets (total gap = itemsep + parsep)
+        ]
+        #1
+        \end{itemize}
+        \endgroup
+    }{}
+}
+
+% ============================================================================
+% Education Section Environments
+% ============================================================================
+\NewDocumentEnvironment{educationEntry}{mm}{
+    \entryHeaderLine{
+        \fontsize{12 pt}{16 pt}\selectfont\textbf{#1}
+    }{
+        \fontsize{12 pt}{16 pt}\selectfont #2
     }
-}
+}{}
 
-\newcommand{\resumeProjectSubHeading}[3]{
-    \item{
-        \begin{tabular*}{0.995\textwidth}{l@{\extracolsep{\fill}}r}
-        \textbf{#1} -- \textit{\small #2} & #3 \\
-        \end{tabular*}
-        \vspace{-15 pt}
+\NewDocumentEnvironment{educationDegree}{mm +b}{
+    \entryHeaderLine{
+        \fontsize{10.5 pt}{16 pt}\selectfont\textbf{#1}
+    }{
+        \fontsize{10.5 pt}{16 pt}\selectfont #2
     }
-}
+    \bulletedList{#3}
+}{}
 
-\newcommand{\resumeItemList}[1]{
-    \begin{itemize}[itemsep = 2 pt, leftmargin = 19 pt, labelsep = 2 pt, rightmargin = 7 pt]
-    \setstretch{0.05}
-    #1
-    \end{itemize}
-}
-\newcommand{\resumeItem}[1]{
-    \item{
-        \small{#1}
+% ============================================================================
+% Experience Section Environments
+% ============================================================================
+\NewDocumentEnvironment{experienceEntry}{mm}{
+    \entryHeaderLine{
+        \fontsize{12 pt}{16 pt}\selectfont\textbf{#1}
+    }{
+        \fontsize{12 pt}{16 pt}\selectfont #2
     }
+}{}
+
+\NewDocumentEnvironment{experiencePosition}{mm +b}{
+    \entryHeaderLine{
+        \fontsize{11 pt}{16 pt}\selectfont\textbf{#1}
+    }{
+        \fontsize{11 pt}{16 pt}\selectfont #2
+    }
+    \bulletedList{#3}
+}{}
+
+% ============================================================================
+% Projects Section Environment
+% ============================================================================
+\NewDocumentEnvironment{projectEntry}{mmm +b}{
+    \entryHeaderLine{
+        \fontsize{12 pt}{16 pt}\selectfont\textbf{#1} -- {\small #2}
+    }{
+        \fontsize{12 pt}{16 pt}\selectfont #3
+    }
+    \bulletedList{#4}
+}{}
+
+% ============================================================================
+% Technical Skills Section Macros & Environment
+% ============================================================================
+\newcommand{\technicalSkillCategory}[2]{
+    \noindent\hangafter=1\hangindent=1 em\small\textbf{#1}: #2\par\addvspace{1 pt}
 }
 
-\newcommand{\resumeSkillItem}[2]{
-    \small{\item{\hspace{3 pt}\textbf{ #1}{: #2}}}\vspace{2 pt}
+\NewDocumentEnvironment{technicalSkills}{+b}{
+    \par #1 \par
+}{}
+
+% ============================================================================
+% Languages Section Macros
+% ============================================================================
+\newcommand{\languageProficiency}[2]{%
+    \textbf{#1} \textbar\ {\small #2}%
 }
 
-%%%% Start of the main document....
+%! suppress = EscapeAmpersand
+\newcommand{\languagesGrid}[3]{%
+    \noindent%
+    \begin{tabular*}{\textwidth}[t]{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}r@{}}%
+    #1 & #2 & #3%
+    \end{tabular*}\par%
+}
+
+%%%% Start of the main document
 \begin{document}
 
-    \begin{center}
-        \textbf{\LARGE Harshil Chhotulal Jain} \\
-        \href{mailto:hajain@cs.stonybrook.edu}{\underline{HaJain@cs.stonybrook.edu}} $|$
-        \href{https://www.hikaru-hokkyokusei.com/}{\underline{hikaru-hokkyokusei.com}} $|$
-        \href{https://www.linkedin.com/in/harshil-jain-000/}{\underline{linkedin.com/in/harshil-jain-000}} \\
-        \href{https://github.com/HikaruHokkyokusei}{\underline{github.com/HikaruHokkyokusei}} $|$
-        \href{https://www.upwork.com/freelancers/~015419629d626d4f03}{\underline{upwork.com/freelancers/$\sim$015419629d626d4f03}}
+    \begin{center}{\LARGE\textbf{Harshil Chhotulal Jain}}
+        \\[0 pt]
+        \href{mailto:hajain@cs.stonybrook.edu}{\underline{HaJain@cs.stonybrook.edu}} \textbar\
+%        \href{https://www.hikaru-hokkyokusei.com/}{\underline{hikaru-hokkyokusei.com}} \textbar\
+        \href{https://www.linkedin.com/in/harshil-jain-000/}{\underline{linkedin.com/in/harshil-jain-000}} \textbar\
+        \href{https://github.com/HikaruHokkyokusei}{\underline{github.com/HikaruHokkyokusei}}
+%        \href{https://www.upwork.com/freelancers/~015419629d626d4f03}{\underline{upwork.com/freelancers/{\textasciitilde}015419629d626d4f03}}
     \end{center}
 
-    \renewcommand{\baselinestretch}{0.75}
+
+    \section{Education}\label{sec:education}
+
+    \begin{educationEntry}{Stony Brook University}{Stony Brook, New York, USA}
+        \begin{educationDegree}{Master of Science in Computer Science \textbar\ CGPA: 3.93/4.0}{August 2023 -- May 2025}
+            \vspace{2.5 pt}
+
+            \bulletItem{\textbf{Courses} -- Computer Vision, Data Science, Operating Systems, Distributed Systems, Reliable Systems - Formal Verification}
+        \end{educationDegree}
+    \end{educationEntry}
+
+    \vspace{6 pt}
+
+    \begin{educationEntry}{Kalinga Institute of Industrial Technology}{Bhubaneswar, Odisha, India}
+        \begin{educationDegree}{Bachelor of Technology in Computer Science \& Engineering \textbar\ CGPA: 9.58/10.0}{May 2019 -- May 2023}
+            \vspace{2.5 pt}
+
+            \bulletItem{\textbf{Courses} -- Data Structures \& Algorithms, Computer Networks, Theory of Computation, Compiler Design, Machine Learning}
+        \end{educationDegree}
+    \end{educationEntry}
 
 
-    \section{Education}
-    \resumeSubHeadingList{
-        \resumeSubHeading
-        {Stony Brook University}{August 2023 -- May 2025}
-        {Master of Science in Computer Science $|$ CGPA: 3.93/4.0}{Stony Brook, New York, USA}
-        \vspace{-2 pt}
-        \resumeItemList{
-            \resumeItem{\textit{Courses} -- Computer Vision, Data Science, Operating Systems, Distributed Systems, Reliable System - Formal Verification}
-        }
-        \resumeSubHeading
-        {Kalinga Institute of Industrial Technology}{May 2019 -- May 2023}
-        {Bachelor of Technology in Computer Science \& Engineering $|$ CGPA: 9.58/10.0}{Bhubaneswar, Odisha, India}
-        \vspace{-2 pt}
-        \resumeItemList{
-            \resumeItem{
-                \textit{Courses} -- Data Structure \& Algorithms, Computer Networks, Theory of Computation, Compiler Design, Machine Learning
-            }
-        }
-    }
+    \section{Experience}\label{sec:experience}
+
+    \begin{experienceEntry}{TT Commerce \& Global Services LLC}{San Jose, California, USA}
+        \begin{experiencePosition}{\fontsize{9 pt}{16 pt}\selectfont\textbf{(f.k.a.: ByteDance) (a.k.a.: TikTok)}}{}\end{experiencePosition}
+
+        \vspace{5 pt}
+
+        \begin{experiencePosition}{Backend Software Engineer}{May 2025 -- Present}
+            \vspace{3 pt}
+
+            \bulletItem{Architected \textbf{Hertz}/\textbf{KiteX} (\textbf{Protobuf}/\textbf{Thrift}) microservices in \textbf{Go}, delivering launches across \textbf{Auctions, PriceCut, \& Quick-Post} (\textbf{85\%} of \textbf{\textasciitilde\$7.7B} US LIVE business) in \textbf{US, Canada, EU, JP, SEA, \& LATAM}, while feeding \textbf{LIVE Workbench} with continuous \textbf{Subsidy, Ad, Auction, \& PriceCut} data, events, \& alerts for seller performance overviews.}
+            \bulletItem{Drove SMB adoption via Event-less \textbf{LIVE Auctions} \& \textbf{SurpriseSets} (now \textbf{90\%} of \textbf{\textasciitilde\$5B} annual US auction GMV), built \textbf{Multi-SKU} post-win buyer selection \& cross-gameplay reserves (\textbf{+24\%} avg GMV/hr), unified \textbf{Temp Listing} with \textbf{Quick-Post} (\textbf{+283\%} listing count, \textbf{+12\%} daily GMV), \& launched new \textbf{PriceCut} gameplay (\textbf{+93.1\%} GMV per mille product impressions).}
+            \bulletItem{Engineered \textbf{MySQL} virtual generated columns for conditional unique keys optimizing query indexes; implemented \textbf{INT64} bisection sort scores using pure-SQL fast paths (\textbf{1.4~ms}) \& fallback slow paths (\textbf{85.56~ms}); unified async \textbf{Kafka}/\textbf{BMQ} message-processing pipelines; \& delivered a \textbf{DAG}-based execution orchestrator parallelizing complex downstream \textbf{RPCs}, prechecks, \& data loaders with \textbf{fail-open} degradation \& capability probing, cutting gameplay API \textbf{P99 latency} from \textbf{200ms--10s} to \textbf{100ms--2s}.}
+            \bulletItem{Pioneered team-wide \textbf{agentic AI} workflows with custom \textbf{skills} \& \textbf{agents} automating end-to-end \textbf{SDLC} (PRD analysis, tech design, code implementation, cloud deployment, \& automated testing), enabling team members to operate as \textbf{FDE}s.}
+        \end{experiencePosition}
+
+        \vspace{5 pt}
+
+        \begin{experiencePosition}{Backend Software Engineer Intern}{May 2024 -- August 2024}
+            \vspace{3 pt}
+
+            \bulletItem{Developed \textbf{MySQL}/\textbf{Golang} error/latency telemetry \& decision-event pipelines (\textbf{18,000+} DML QPS, \textbf{CI/CD}) via real-time configurable \textbf{KiteX} (\textbf{RPC}) SDK in \textbf{Short Video Posting} microservices, powering custom on-call issue chatbots.}
+            \bulletItem{Created \textbf{Grafana} dashboards \& recurring \textbf{cron} reports (\textbf{Pandas, NumPy, \& seaborn}) monitoring anomaly \& latency trends to iteratively refine services \& payloads, cutting errors, boosting efficiency \textbf{26\%}, \& slashing storage \textbf{78\%}.}
+        \end{experiencePosition}
+    \end{experienceEntry}
+
+    \vspace{6 pt}
+
+    \begin{experienceEntry}{Autodesk}{Bengaluru, Karnataka, India}
+        \vspace{0.5 pt}
+
+        \begin{experiencePosition}{Intern, Software Engineer}{June 2022 -- June 2023}
+            \vspace{5 pt}
+
+            \bulletItem{Rewrote legacy \textbf{Python} ETL on \textbf{AWS Lambda} integrating \textbf{Qualtrics} APIs \& \textbf{Salesforce} objects across \textbf{20M+} records; added multithreading, modular handlers, fail-safe \textbf{CloudWatch} scheduling, \& \textbf{Apache Parquet} export (\textbf{50x} speedup).}
+            \bulletItem{Re-architected \textbf{AWS ECS Fargate} \textbf{3-yr} scheduler for millions of customers into a fault-resilient stateful engine; eliminated systemic anomalies \& pioneered zero-touch webhook \textbf{CI/CD} via \textbf{GitHub Enterprise}, \textbf{EventBridge}, \& \textbf{CodeBuild}.}
+            \bulletItem{Solely designed \& built Principal Architect-approved \textbf{Snowflake} \textbf{Change Data Capture (CDC)} pipeline replacing \textbf{AWS Glue}; integrated \textbf{Snowflake Streams} \& tuned \textbf{SQL} (views, joins, temp tables), slashing twice-daily sync \textbf{6 hrs} to \textbf{2 mins}.}
+            \bulletItem{Ramped onto production \textbf{AWS} in \textbf{1 week}, shipping cross-account \textbf{CloudFormation} (\textbf{IaC}) for \textbf{IAM} roles, \textbf{Security Groups}, \& security compliance, unblocking customer-review \textbf{sentiment analysis}; team named \textbf{top-3} finalist at annual \textbf{TechX} event.}
+        \end{experiencePosition}
+    \end{experienceEntry}
 
 
-    \section{Experience}
-    \resumeSubHeadingList{
-        \resumeSubHeading
-        {ByteDance (TikTok)}{May 2024 -- August 2024}
-        {Backend Software Engineer Intern}{San Jose, California, USA}
-        \resumeItemList{
-            \resumeItem{
-                Engineered a distributed log collection system using \textbf{MySQL} \& \textbf{GoLang} servers and integrated CI/CD pipelines for deployment \& management across globally distributed data centers, processing up to \textbf{18,000+} DML queries per second.
-            }
-            \vspace{-1 pt}
-            \resumeItem{
-                Created a real-time configurable GoLang SDK over KiteX (\textbf{RPC} interface), extending the logging interface for integration into the end-to-end Short Video Posting workflow with product listings in \textbf{America, Asia, \& European} regions.
-            }
-            \vspace{-1 pt}
-            \resumeItem{
-                Analyzed existing system's architecture, identifying critical logging parameters \& seamlessly integrated SDK into key microservices, delivering the project \textbf{15\%} ahead of schedule while incorporating late-stage requirement additions.
-            }
-            \vspace{-1 pt}
-            \resumeItem{
-                Conducted detailed analysis of logging patterns using \textbf{Pandas, NumPy, \& seaborn}, uncovering insights to optimize log volume \& improved data gathering, enhancing system efficiency by \textbf{26\%} and reducing storage overhead by \textbf{78\%}.
-            }
-        }
+    \section{Projects}\label{sec:projects}
 
-        \resumeSubHeading
-        {Autodesk}{June 2022 -- June 2023}
-        {Intern, Software Engineer}{Bengaluru, Karnataka, India}
-        \resumeItemList{
-            \resumeItem{
-                Optimized Python scripts on \textbf{AWS Lambda \& ECS}, fixing critical bugs, \& achieving \textbf{50x} processing gain on \textbf{20+ million} record across \textbf{Qualtrics} \& \textbf{Salesforce}. Introduced \textbf{CI/CD} via \textbf{EventBridge}, \textbf{CodeBuild} \& \textbf{GitHub WebHooks}.
-            }
-            \vspace{-1 pt}
-            \resumeItem{
-                Engineered new data pipeline across \textbf{Snowflake} \& Qualtrics, using ECS \& advanced SQL with views, joins, temp tables, \& Snowflake Streams for Change Data Capture, cutting execution time from \textbf{6 hrs.} to \textbf{2 mins.} over old design.
-            }
-            \vspace{-1 pt}
-            \resumeItem{
-                Managed cross-account AWS resources for multiple teams, designing robust \textbf{CloudFormation} for resource management, automation \& security compliance; team recognized as a \textbf{top three} finalist in yearly internal \dqt{TechX} event.
-            }
-        }
+    %! suppress = MissingImport
+    \begin{projectEntry}{Distributed Consensus Engine}{Rust, Verus, gRPC}{August 2024 -- May 2025}
+        \vspace{5 pt}
 
-        \resumeSubHeading
-        {Upwork}{August 2020 -- May 2022}
-        {Freelancer, Software Developer}{Mumbai, Maharashtra, India}
-        \resumeItemList{
-            \resumeItem{
-                Primarily offered services encompassing smart-contract, web, \& software development, consultancy, \& education. Conducted in-depth project requirements analysis, presented multiple viable approaches, and implemented the best solution, demonstrating expertise in crafting highly intricate \& performance-optimized software with reliable \& blazing-fast performance.
-            }
-            \resumeItem{
-                Consistently upheld an outstanding rating and success rate, exemplifying a steadfast commitment to delivering excellence \& exceeding client expectations while demonstrating the ability to adapt to diverse challenges effectively. Received glowing reviews from clients attesting to the quality of work, leading to numerous rehires.
-            }
-        }
-    }
+        \bulletItem{Engineered multi-cluster \textbf{2PC} over \textbf{Modified Multi-Paxos} in \textbf{Rust} (\textbf{Tokio}, \textbf{gRPC}, \textbf{Protocol Buffers}) using \textbf{SQLite WAL} rollback, two-phase locking, \textbf{parking\_lot} mutexes, \& \textbf{scikit-learn} spectral-clustering resharding across \textbf{3,000} sharded accounts.}
+        \bulletItem{Optimized \textbf{Multi-Paxos} (APaxos) via Prepare/Promise log aggregation, piggybacked block catch-up, memory compaction, \& \textbf{SHA-256} hash-chained \textbf{base2048} storage; achieved \textbf{5~{\textmu}s} server fast-path latency (\textbf{15.2~ms} Paxos round).}
+        \bulletItem{Built \textbf{Linear-PBFT} with \textbf{SBFT} fast path skipping Commit round, dual-level \textbf{BLS} threshold signatures (\textbf{TSS}), post-quantum \textbf{Dilithium2} auth, \textbf{SHA-512} checkpointing, out-of-order consensus, state transfer, \& view change; hit \textbf{0.5~ms} latency.}
+        \bulletItem{Formally verified \textbf{Paxos} safety under async packet reordering in \textbf{Verus} via 3-layer spec-to-Rust refinement, quorum intersection, 2D ballot induction, \textbf{37-conjunct} inductive invariant, \& ghost \textbf{HashMap} loop/commutativity proofs.}
+    \end{projectEntry}
+
+    \vspace{6 pt}
+
+    \begin{projectEntry}{Crypto Arbitrage Bot}{Java, Web3j, GraphQL, MongoDB, Solidity, Heroku}{June 2021 -- August 2021}
+        \vspace{5 pt}
+
+        \bulletItem{Built multithreaded \textbf{Java} multichain arbitrage engine analyzing \textbf{2,500+} \textbf{EVM} pairs across 3 \textbf{AMMs} within \textbf{1~ms} (\textbf{10x} speedup), using batched \textbf{JSON-RPC} pending-nonce checks, \textbf{eth\_call} revert simulation, raw tx signing, \& event-log telemetry.}
+        \bulletItem{Derived closed-form quadratic calculus optimizing \textbf{AMM} flash-swap size \& route; wrote \textbf{Solidity} contract using \textbf{uniswapV2Call}, \textbf{CREATE2} lookup, reentrancy guard, \textbf{RBAC}, \textbf{97\%} borrow cap, \& \textbf{2x+} gas gating, cutting gas \textbf{82\%} at up to \textbf{17\%} profit.}
+        \bulletItem{Batched \textbf{100-alias} \textbf{GraphQL} queries into memory; managed multi-chain \textbf{DEX} pairs in \textbf{MongoDB} via \textbf{Telegram} CLI.}
+    \end{projectEntry}
 
 
-    \section{Projects}
-    \resumeSubHeadingList{
-    \resumeProjectSubHeading{Distributed System Simulator}{Rust, gRPC, Protocol Buffers}{August 2024 -- December 2024}
-    \vspace{-1 pt}
-    \resumeItemList{
-    \resumeItem{
-        Simulated Modified \textbf{Paxos} \& \textbf{PBFT} in \textbf{Rust} with graph-based dynamic database sharding \& two-phase locking, leveraging Tokio threads, fast \dqt{parking\_lot} fair locks, \textbf{Protocol Buffers}, \& \textbf{gRPC}; supporting up to \textbf{10,000} concurrent servers.
-    }
-    \vspace{-1 pt}
-    \resumeItem{
-    Modified Multi-Paxos for consensus over sequential transaction blocks, achieving local-log aggregation \& state synchronization with modified Prepare, Promise, \& Accept messages. Achieved a low \textbf{10 $\bm{\mu}$s} processing time per transaction.
-}
-\vspace{-1 pt}
-\resumeItem{
-Modified PBFT with checkpointing, state synchronization, and SBFT optimizations, including linear communication phases, Threshold Signature Scheme (TSS), and fast path execution. Achieved a processing latency as low as \textbf{0.5  ms}.
-}
-}
+    \section{Technical Skills}\label{sec:technical-skills}
 
-\resumeProjectSubHeading{Blockchain Games}{Solidity, SvelteKit, Angular, Node.js, GoLang}{January 2022 -- May 2022}
-\vspace{-1 pt}
-\resumeItemList{
-\resumeItem{
-Set of Angular \& Node.js-based blockchain-powered full-stack games, incorporating probability-based logic like \dqt{Monty Hall}. One game, \dqt{Quizzer,} made with SvelteKit \& GoLang, achieved runner-up at \dqt{EthGlobal Road to Web3} hackathon.
-}
-}
+    \begin{technicalSkills}
+        \technicalSkillCategory{Programming Languages}{Rust, Golang, Java, Python, C, C++, SQL, HTML5, CSS3, JavaScript, TypeScript, Solidity}
+        \technicalSkillCategory{Frameworks \& Tools}{Verus, Dafny, SvelteKit, Angular, React, Electron, Node.js}
+        \technicalSkillCategory{Libraries}{Pandas, NumPy, Matplotlib, PyTorch, TensorFlow, scikit-learn, NLTK, OpenCV, Web3.js}
+        \technicalSkillCategory{Developer Tools}{AWS, Snowflake, Salesforce, Maven, Nginx, Docker, Git}
+    \end{technicalSkills}
 
-\resumeProjectSubHeading{Crypto Arbitrage Bot}{Java, Maven, MongoDB, GraphQL, Solidity, Heroku}{June 2021 -- August 2021}
-\vspace{-1 pt}
-\resumeItemList{
-\resumeItem{
-Built multi-threaded \textbf{ExecutorService}-based \textbf{Java} bot (deployed on \textbf{Heroku}) that cross-analyzed \textbf{2,500+} crypto pairs across 3 Automated Market Makers (AMMs) within \textbf{1 ms} for arbitrage, showing \textbf{10x} performance over old client tool.
-}
-\vspace{-1 pt}
-\resumeItem{
-Formulated parallelizable, quadratic differential calculus model to optimize flash loan size \& optimal trading route, executing trades via custom EVM Smart Contract reducing gas fees by \textbf{82\%} over others, achieving upto \textbf{17\%} profit.
-}
-\vspace{-1 pt}
-\resumeItem{
-Fetched data via \textbf{GraphQL} APIs, syncing parallelly to \textbf{MongoDB} for efficient trade execution with cached data.
-}
-}
-}
 
-\section{Technical Skills}
-\resumeSubHeadingList{
-\vspace{2 pt}
-\resumeSkillItem{Programming Languages}{Rust, Go Lang, Java, Python, C/C++, SQL, HTML5/CSS3, Javascript/Ts, Solidity}
-\resumeSkillItem{Frameworks/Tools}{Verus, Dafny, SvelteKit, Angular, React, Electron, Node.js}
-\resumeSkillItem{Libraries}{Pandas, NumPy, MatPlotLib, PyTorch, Tensorflow, SciKit-Learn, NLTK, OpenCV, Web3.js}
-\resumeSkillItem{Developer Tools}{AWS, Snowflake, Salesforce, Maven, Nginx, Docker, Git} % Unity3D
-}
-
-\section{Known Languages}
-% 0.99\textwidth => Table is 99% the width of text line.
-% l => Left Aligned Column
-% c => Center Aligned Column
-% r => Right Aligned Column
-% @{\extracolsep{\fill}} => Spacing filler b/w columns
-\begin{tabular*}{0.995\textwidth}{l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}r}
-\hspace{7 pt}\textbf{English} $|$ \textit{\small Proficient} & \textbf{Hindi} $|$ \textit{\small Native} & \textbf{Japanese} -- 日本語 $|$ \textit{\small Conversational (JLPT N4)}
-\end{tabular*}
+%    \section{Languages}\label{sec:languages}
+%
+%    \languagesGrid
+%    {\languageProficiency{English}{Proficient}}
+%    {\languageProficiency{Hindi}{Native}}
+%    {\languageProficiency{Japanese\textnormal{ -- 日本語}}{Conversational (JLPT N4)}}
 
 \end{document}
-%%%% End of the main document....
