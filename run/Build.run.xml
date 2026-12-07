@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+    <configuration default="false" name="Build" type="LATEX_RUN_CONFIGURATION"
+                   factoryName="LaTeX configuration factory">
+        <option name="beforeRunCode"/>
+        <option name="mainFilePath" value="Harshil_Chhotulal_Jain_Resume.tex"/>
+        <steps>
+            <latexCompile id="c6344cc0-cd85-49fa-a508-6860b0519155">
+                <option name="compiler" value="XeLaTeX"/>
+            </latexCompile>
+        </steps>
+        <method v="2"/>
+    </configuration>
+</component>

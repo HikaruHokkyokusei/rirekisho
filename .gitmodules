@@ -1,0 +1,3 @@
+[submodule "latex-dependencies"]
+	path = latex-dependencies
+	url = git@github.com:HikaruHokkyokusei/LaTeX-Dependencies.git
