@@ -1,0 +1,220 @@
+\documentclass[a4paper, 10 pt]{article}
+
+% Package Import
+% Page Setup
+\usepackage[a4paper, top = 0.3 in, right = 0.075 in, bottom = 0.25 in, left = 0.075 in]{geometry} % Setting Page size and margin lengths.
+% TeX Importer
+\usepackage{import}
+% Title modification
+\usepackage{titlesec}
+% Others
+\usepackage{bm} % For bold math symbols
+\usepackage{lipsum} % Package for Lorem Ipsum.
+\usepackage{graphicx} % For images.
+
+% Document Settings
+% General
+\graphicspath{ {./files/} } % Setting path to graphics folder
+
+\import{./latex-dependencies/}{text.tex}
+
+\removeParIndents
+\noHeaderFooterFancyPage
+
+% Document Settings
+% Formatting Section Style
+\titleformat{\section}{\vspace{-10 pt}\scshape\raggedright\large}{}{0 em}{}[\color{black}\titlerule\vspace{-7 pt}]
+
+% Macros
+\newcommand{\resumeSubHeadingList}[1]{
+    \begin{enumerate}[start = 1, label = {}, leftmargin = 0.075 in, itemsep = -5 pt]
+    #1
+    \end{enumerate}
+}
+\newcommand{\resumeSubHeading}[4]{
+    \item{
+        \begin{tabular*}{0.995\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1}        & #2 \\
+        \vspace{-13 pt} \\
+        \textit{\small #3} & \textit{\small #4} \\
+        \end{tabular*}
+        \vspace{-7 pt}
+    }
+}
+
+\newcommand{\resumeProjectSubHeading}[3]{
+    \item{
+        \begin{tabular*}{0.995\textwidth}{l@{\extracolsep{\fill}}r}
+        \textbf{#1} -- \textit{\small #2} & #3 \\
+        \end{tabular*}
+        \vspace{-15 pt}
+    }
+}
+
+\newcommand{\resumeItemList}[1]{
+    \begin{itemize}[itemsep = 2 pt, leftmargin = 19 pt, labelsep = 2 pt, rightmargin = 7 pt]
+    \setstretch{0.05}
+    #1
+    \end{itemize}
+}
+\newcommand{\resumeItem}[1]{
+    \item{
+        \small{#1}
+    }
+}
+
+\newcommand{\resumeSkillItem}[2]{
+    \small{\item{\hspace{3 pt}\textbf{ #1}{: #2}}}\vspace{2 pt}
+}
+
+%%%% Start of the main document....
+\begin{document}
+
+    \begin{center}
+        \textbf{\LARGE Harshil Chhotulal Jain -- ハーシル　ジェーン} \\
+\href{mailto:hajain@cs.stonybrook.edu}{\underline{HaJain@cs.stonybrook.edu}} $|$
+\href{https://www.hikaru-hokkyokusei.com/}{\underline{hikaru-hokkyokusei.com}} $|$
+\href{https://www.linkedin.com/in/harshil-jain-000/}{\underline{linkedin.com/in/harshil-jain-000}} \\
+\href{https://github.com/HikaruHokkyokusei}{\underline{github.com/HikaruHokkyokusei}} $|$
+\href{https://www.upwork.com/freelancers/~015419629d626d4f03}{\underline{upwork.com/freelancers/$\sim$015419629d626d4f03}}
+\end{center}
+
+\renewcommand{\baselinestretch}{0.75}
+
+\section{学歴}
+\resumeSubHeadingList{
+\resumeSubHeading
+{Stony Brook 大学}{2023年8月 -- 2025年5月}
+{コンピュータ科学 修士 $|$ CGPA: 3.93/4.0}{ストーニーブルック、ニューヨーク州、アメリカ合衆国}
+\vspace{-2 pt}
+\resumeItemList{
+\resumeItem{\textit{履修科目} -- 機械学習、コンピュータビジョン、データサイエンス、オペレーティングシステム、分散システム}
+}
+\resumeSubHeading
+{Kalinga Institute of Industrial Technology}{2019年5月 -- 2023年5月}
+{コンピュータ科学ト工学 理学士 $|$ CGPA: 9.58/10.0}{ブバネーシュワル、オディシャ州、インド}
+\vspace{-2 pt}
+\resumeItemList{
+\resumeItem{
+\textit{履修科目} -- データ構造とアルゴリズム、データベース管理システム、オートマトンと形式言語、コンパイラ設計
+}
+}
+}
+
+\section{職務経験}
+\resumeSubHeadingList{
+\resumeSubHeading
+{ByteDance (TikTok)}{2024年5月 -- 2024年8月}
+{バックエンドソフトウェアエンジニア インターン}{サンノゼ、カリフォルニア州、アメリカ合衆国}
+\resumeItemList{
+\resumeItem{
+MySQLとGoLangサーバーを使用し、グローバルに分散したデータセンター全体でのデプロイと管理のためにCI/CDパイプラインを統合した分散ログ収集システムを構築し、1秒あたり18,000以上のDMLクエリを処理。
+}
+\vspace{-1 pt}
+\resumeItem{
+KiteX（RPC）上にリアルタイムで構成可能なGoLang SDKを作成し、アメリカ、アジア、ヨーロッパ地域での商品リスティングを含むショートビデオ投稿のエンドツーエンドのワークフローにログインターフェースを拡張。
+}
+\vspace{-1 pt}
+\resumeItem{
+既存のシステムアーキテクチャを分析し、重要なログパラメータを特定して主要なマイクロサービスにSDKをシームレスに統合し、後期の要件追加を取り入れながら、プロジェクトを予定より15％早く納品。
+}
+\vspace{-1 pt}
+\resumeItem{
+Pandas、NumPy、seabornを用いてログパターンを詳細に分析し、ログボリュームを最適化しデータ収集を改善するための洞察を発見。システム効率を26％向上させ、ストレージオーバーヘッドを78％削減。
+}
+}
+
+\resumeSubHeading
+{Autodesk}{2022年6月 -- 2023年6月}
+{ソフトウェアエンジニア インターン}{バンガロール、カルナータカ州、インド}
+\resumeItemList{
+\resumeItem{
+AWS LambdaとECS上のPythonスクリプトを最適化し、重大なバグを修正。QualtricsとSalesforce間の2,000万以上のレコードに対して、50倍の処理速度を達成。EventBridge、CodeBuild、GitHub WebHooksを用いてCI/CDを導入。
+}
+\vspace{-1 pt}
+\resumeItem{
+ECSとビュー、ジョイン、一時テーブル、そしてSnowflake Streamsを用いた高度なSQLを使用して、SnowflakeとQualtrics間の新しいデータパイプラインを構築。旧設計に比べ、実行時間を6時間から2分に短縮。
+}
+\vspace{-1 pt}
+\resumeItem{
+複数のチームのためにアカウント間のAWSリソースを管理し、リソース管理、自動化、セキュリティコンプライアンスのための堅牢なCloudFormationを設計。チームは年次内部イベント「TechX」でトップ3のファイナリストとして認められる。
+}
+}
+
+\resumeSubHeading
+{Upwork}{2020年8月 -- 2022年5月}
+{フリーランサー、ソフトウェア開発者}{ムンバイ、マハラシュトラ州、インド}
+\resumeItemList{
+\resumeItem{
+主にスマートコントラクト、ウェブ、ソフトウェア開発、コンサルティング、教育などのサービスを提供。詳細なプロジェクト要件分析を行い、複数の実行可能なアプローチを提示し、最適なソリューションを実装。信頼性が高く、高速なパフォーマンスを持つ高度に複雑でパフォーマンス最適化されたソフトウェアを作成する専門知識を実証。
+}
+\resumeItem{
+卓越した評価と成功率を一貫して維持し、卓越性の提供とクライアントの期待を超えることに専念。多様な課題に効果的に適応する能力を示し、クライアントからの高い評価を受け、多数の再依頼につながる。
+}
+}
+}
+
+\section{プロジェクト}
+\resumeSubHeadingList{
+\resumeProjectSubHeading{分散システムシミュレーター}{Rust, gRPC, Protocol Buffers}{2024年8月 -- 2024年12月}
+\vspace{-1 pt}
+\resumeItemList{
+\resumeItem{
+Tokioスレッド、高速な「parking\_lot」フェアロック、Protocol Buffers、gRPCを活用し、グラフベースの動的データベースシャーディングと2フェーズロックを用いて、Rustで改良されたPaxosとPBFTをシミュレート。最大10,000の同時サーバーをサポート。
+}
+\vspace{-1 pt}
+\resumeItem{
+連続するトランザクションブロックに対するコンセンサスのためにマルチPaxosを改良し、修正されたPrepare、Promise、Acceptメッセージでローカルログの集約と状態の同期を実現。1トランザクションあたりの処理時間を\textbf{10 $\bm{\mu}$s}に抑制。
+}
+\vspace{-1 pt}
+\resumeItem{
+チェックポイント、状態同期、線形通信フェーズ、しきい値署名スキーム（TSS）、高速パス実行などのSBFT最適化を含めてPBFTを改良。処理レイテンシを最小0.5msに達成。
+}
+}
+
+\resumeProjectSubHeading{ブロックチェーンゲーム}{Solidity, SvelteKit, Angular, Node.js, GoLang}{2022年1月 -- 2022年5月}
+\vspace{-1 pt}
+\resumeItemList{
+\resumeItem{
+AngularとNode.jsを使用して、ブロックチェーンを活用したフルスタックゲームのセットを開発し、「モンティ・ホール問題」のような確率ベースのロジックを組み込む。SvelteKitとGoLangで作成したゲーム「Quizzer」は、「EthGlobal Road to Web3」ハッカソンで準優勝を達成。
+}
+}
+
+\resumeProjectSubHeading{クリプトアービトラージボット}{Java, Maven, MongoDB, GraphQL, Solidity}{2021年6月 – 2021年8月}
+\vspace{-1 pt}
+\resumeItemList{
+\resumeItem{
+ExecutorServiceベースのマルチスレッドJavaボットを構築（Herokuにデプロイ）、3つの自動マーケットメーカー（AMM）間で2,500以上の暗号通貨ペアを1ミリ秒以内にクロス分析し、旧クライアントツールに比べて10倍のパフォーマンスを実現。
+}
+\vspace{-1 pt}
+\resumeItem{
+並列化可能な二次微分計算モデルを策定し、フラッシュローンサイズと最適な取引ルートを最適化。カスタムEVMスマートコントラクトを通じて取引を実行し、他の手法に比べてガス料金を82％削減、最大17％の利益を達成。
+}
+\vspace{-1 pt}
+\resumeItem{
+GraphQL APIを介してデータを取得し、MongoDBに並列に同期させ、キャッシュされたデータで効率的な取引実行を実現。
+}
+}
+}
+
+\section{技術スキル}
+\resumeSubHeadingList{
+\vspace{2 pt}
+\resumeSkillItem{プログラミング言語}{Rust, Go Lang, Java, Python, C/C++, SQL, HTML5/CSS3, Javascript/Ts, Solidity}
+\resumeSkillItem{フレームワーク／ツール}{SvelteKit, Angular, React, Electron, Node.js}
+\resumeSkillItem{ライブラリ}{Pandas, NumPy, MatPlotLib, PyTorch, Tensorflow, SciKit-Learn, NLTK, OpenCV, Web3.js}
+\resumeSkillItem{開発者ツール}{AWS, Snowflake, Salesforce, Maven, Nginx, Docker, Git} % Unity3D
+}
+
+\section{使用言語}
+% 0.995\textwidth => Table is 99.5% the width of text line.
+% l => Left Aligned Column
+% c => Center Aligned Column
+% r => Right Aligned Column
+% @{\extracolsep{\fill}} => Spacing filler b/w columns
+\begin{tabular*}{0.995\textwidth}{l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}r}
+\hspace{7 pt}\textbf{English -- 英語} $|$ \textit{\small Proficient} & \textbf{Hindi -- インド語} $|$ \textit{\small Native} & \textbf{Japanese -- 日本語} $|$ \textit{\small Conversational (JLPT N4)}
+\end{tabular*}
+
+\end{document}
+%%%% End of the main document....
